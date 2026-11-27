@@ -17,6 +17,7 @@ const inputElement = ref<HTMLInputElement | null>(null)
 
 const readings = computed(() => activeLanguage.getReadings(currentNumber.value))
 
+const scroll = ref(0)
 const {
   onModeChanged,
   onDifficultySelected,
@@ -30,11 +31,10 @@ const {
   isPlaying,
   isGameCompleted,
   result,
-} = useNumbersGame(activeLanguage, user)
+} = useNumbersGame(activeLanguage, user, scroll)
 
-const { isTyping } = useFocusModeHandler(inputElement)
+const { isTyping } = useFocusModeHandler(inputElement, scroll)
 
-const scroll = ref(0)
 const guideDiscovered = ref(false)
 function handleScroll() {
   scroll.value = window.scrollY
@@ -81,7 +81,7 @@ onUnmounted(() => {
           v-model="text"
           @input="onInput"
           type="text"
-          :placeholder="'Start typing...'"
+          :placeholder="scroll < 300 ? 'Start typing...' : ''"
         />
       </div>
     </div>
@@ -101,6 +101,7 @@ onUnmounted(() => {
       class="infotable"
       :class="{ 'is-typing': isTyping, undiscovered: !guideDiscovered || scroll < 300 }"
     />
+    <div style="flex-grow: 1;"></div>
   </div>
 </template>
 

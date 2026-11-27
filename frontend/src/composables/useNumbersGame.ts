@@ -10,6 +10,7 @@ import {
 export function useNumbersGame(
   activeLanguage: LanguageInstruction,
   user: Ref<UserPrivate | undefined>,
+  scroll: Ref<number | number>,
 ) {
   const numbersrange = ref(false)
   const currentNumber = ref(randomNumber())
@@ -114,7 +115,7 @@ export function useNumbersGame(
   }
 
   function onInput() {
-    if (!isPlaying.value && !isGameCompleted.value) {
+    if (!isPlaying.value && !isGameCompleted.value && scroll.value == 0) {
       startGame()
     }
     const answer = text.value.trim().toLowerCase()
